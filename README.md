@@ -43,11 +43,13 @@ Java 17、Spring Boot 和 Maven 多模块。`yudao-server` 将以下模块打包
 ### C 端用户应用
 
 - uni-app、Vue 3、Pinia。保留首页、登录、个人中心和订单页面。
-- 请求层统一处理租户信息、令牌保存和自动刷新。当前页面支持手机号加密码登录、退出登录、查看个人资料。
-- 会员后端还保留短信注册、短信登录和微信小程序一键登录接口，当前登录页提供密码入口。
+- 请求层统一处理租户信息、令牌保存和自动刷新。登录后可查看个人资料、退出登录，或返回原来的订单页。
+- 登录页支持手机号加密码、短信注册、短信登录和找回密码。微信小程序构建提供手机号授权一键登录。
 - 支持创建示例订单、提交模拟支付、查询订单状态。源码提供 H5、微信小程序和 App 构建入口，Compose 运行 H5。
 
-[查看 C 端代码](https://github.com/dream-image/yudao-mall-uniapp/tree/technical-shell) · [查看请求封装](https://github.com/dream-image/yudao-mall-uniapp/blob/technical-shell/sheep/request/index.js)
+短信验证码默认使用随机六位。已在隔离环境通过浏览器验证短信注册、短信登录和重置密码后重新登录。实际短信投递需要配置短信渠道，微信小程序一键登录需要配置小程序并完成真机验证。
+
+[查看 C 端代码](https://github.com/dream-image/yudao-mall-uniapp/tree/technical-shell) · [查看登录页](https://github.com/dream-image/yudao-mall-uniapp/blob/technical-shell/pages/index/login.vue) · [查看请求封装](https://github.com/dream-image/yudao-mall-uniapp/blob/technical-shell/sheep/request/index.js)
 
 ## 部署与基础设施
 
